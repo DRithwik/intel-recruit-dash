@@ -31,7 +31,7 @@ function UploadCard({ title, subtitle }: { title: string; subtitle: string }) {
           <div
             onDragOver={(e) => { e.preventDefault(); setHover(true); }}
             onDragLeave={() => setHover(false)}
-            onDrop={(e) => { e.preventDefault(); setHover(false); }}
+            onDrop={(e) => { e.preventDefault(); setHover(false); toast.success(`${title} uploaded`); }}
             className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-10 text-center transition-colors ${
               hover ? "border-primary bg-primary/5" : "border-border bg-muted/30"
             }`}
@@ -41,7 +41,9 @@ function UploadCard({ title, subtitle }: { title: string; subtitle: string }) {
             </div>
             <div className="text-sm font-medium">Drag & drop or click to upload</div>
             <div className="text-xs text-muted-foreground">PDF, DOC, DOCX · Max 10MB</div>
-            <Button variant="outline" size="sm" className="mt-2">Browse files</Button>
+            <Button variant="outline" size="sm" className="mt-2" onClick={() => toast.success(`${title} uploaded`)}>
+              Browse files
+            </Button>
           </div>
         </TabsContent>
         <TabsContent value="paste" className="mt-4">
