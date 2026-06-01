@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus, Search } from "lucide-react";
+import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
@@ -20,7 +21,7 @@ function CandidatesPage() {
       <PageHeader
         title="Candidates"
         subtitle="Search, screen and shortlist your talent pool."
-        actions={<Button className="gap-2"><Plus className="h-4 w-4" />Add Candidate</Button>}
+        actions={<Button className="gap-2" onClick={() => toast.success("Candidate added")}><Plus className="h-4 w-4" />Add Candidate</Button>}
       />
       <Card className="rounded-xl border-border/60 p-4 shadow-soft">
         <div className="relative">

@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Upload, FileText, Sparkles, Eye, Trash2 } from "lucide-react";
+import { Upload, FileText, Sparkles, Eye, Trash2, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
@@ -30,7 +31,7 @@ function UploadCard({ title, subtitle }: { title: string; subtitle: string }) {
           <div
             onDragOver={(e) => { e.preventDefault(); setHover(true); }}
             onDragLeave={() => setHover(false)}
-            onDrop={(e) => { e.preventDefault(); setHover(false); }}
+            onDrop={(e) => { e.preventDefault(); setHover(false); toast.success(`${title} uploaded`); }}
             className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-10 text-center transition-colors ${
               hover ? "border-primary bg-primary/5" : "border-border bg-muted/30"
             }`}
@@ -40,7 +41,9 @@ function UploadCard({ title, subtitle }: { title: string; subtitle: string }) {
             </div>
             <div className="text-sm font-medium">Drag & drop or click to upload</div>
             <div className="text-xs text-muted-foreground">PDF, DOC, DOCX · Max 10MB</div>
-            <Button variant="outline" size="sm" className="mt-2">Browse files</Button>
+            <Button variant="outline" size="sm" className="mt-2" onClick={() => toast.success(`${title} uploaded`)}>
+              Browse files
+            </Button>
           </div>
         </TabsContent>
         <TabsContent value="paste" className="mt-4">
@@ -58,6 +61,15 @@ function scoreTone(s: number) {
 }
 
 function QuickMatch() {
+  const [analyzing, setAnalyzing] = useState(false);
+  const onAnalyze = () => {
+    setAnalyzing(true);
+    toast.info("Match analysis started");
+    setTimeout(() => {
+      setAnalyzing(false);
+      toast.success("Analysis complete", { description: "Match score: 84% · Excellent fit." });
+    }, 1600);
+  };
   return (
     <AppShell>
       <PageHeader
@@ -71,9 +83,14 @@ function QuickMatch() {
 
       <div className="my-8 flex justify-center">
         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-          <Button size="lg" className="h-14 gap-2 rounded-xl bg-gradient-primary px-10 text-base shadow-soft">
-            <Sparkles className="h-5 w-5" />
-            Analyze Match
+          <Button
+            size="lg"
+            disabled={analyzing}
+            onClick={onAnalyze}
+            className="h-14 gap-2 rounded-xl bg-gradient-primary px-10 text-base shadow-soft"
+          >
+            {analyzing ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
+            {analyzing ? "Analyzing…" : "Analyze Match"}
           </Button>
         </motion.div>
       </div>
@@ -107,8 +124,12 @@ function QuickMatch() {
                     <td className="px-4 py-3 text-muted-foreground">{m.date}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1">
-                        <Button variant="ghost" size="icon" className="h-8 w-8"><Eye className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive"><Trash2 className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="View match" onClick={() => toast.info(`Opening ${m.resume}`)}>
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" aria-label="Delete match" onClick={() => toast.success("Match deleted")}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
                       </div>
                     </td>
                   </tr>
