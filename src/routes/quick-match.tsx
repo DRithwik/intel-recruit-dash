@@ -61,6 +61,15 @@ function scoreTone(s: number) {
 }
 
 function QuickMatch() {
+  const [analyzing, setAnalyzing] = useState(false);
+  const onAnalyze = () => {
+    setAnalyzing(true);
+    toast.info("Match analysis started");
+    setTimeout(() => {
+      setAnalyzing(false);
+      toast.success("Analysis complete", { description: "Match score: 84% · Excellent fit." });
+    }, 1600);
+  };
   return (
     <AppShell>
       <PageHeader
@@ -74,9 +83,14 @@ function QuickMatch() {
 
       <div className="my-8 flex justify-center">
         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-          <Button size="lg" className="h-14 gap-2 rounded-xl bg-gradient-primary px-10 text-base shadow-soft">
-            <Sparkles className="h-5 w-5" />
-            Analyze Match
+          <Button
+            size="lg"
+            disabled={analyzing}
+            onClick={onAnalyze}
+            className="h-14 gap-2 rounded-xl bg-gradient-primary px-10 text-base shadow-soft"
+          >
+            {analyzing ? <Loader2 className="h-5 w-5 animate-spin" /> : <Sparkles className="h-5 w-5" />}
+            {analyzing ? "Analyzing…" : "Analyze Match"}
           </Button>
         </motion.div>
       </div>
@@ -110,8 +124,12 @@ function QuickMatch() {
                     <td className="px-4 py-3 text-muted-foreground">{m.date}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1">
-                        <Button variant="ghost" size="icon" className="h-8 w-8"><Eye className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive"><Trash2 className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="View match" onClick={() => toast.info(`Opening ${m.resume}`)}>
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" aria-label="Delete match" onClick={() => toast.success("Match deleted")}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
                       </div>
                     </td>
                   </tr>
