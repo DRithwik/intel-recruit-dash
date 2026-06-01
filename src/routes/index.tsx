@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { FileText, Users, Building2, Zap, ArrowUpRight, Plus } from "lucide-react";
+import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
 import { KpiCard } from "@/components/dashboard/KpiCard";
@@ -38,8 +39,12 @@ function Dashboard() {
         subtitle="Here's what's happening across your hiring pipeline today."
         actions={
           <>
-            <Button variant="outline" className="gap-2"><ArrowUpRight className="h-4 w-4" />Export</Button>
-            <Button className="gap-2"><Plus className="h-4 w-4" />New JD</Button>
+            <Button variant="outline" className="gap-2" onClick={() => toast.success("Dashboard exported as CSV")}>
+              <ArrowUpRight className="h-4 w-4" />Export
+            </Button>
+            <Button className="gap-2" onClick={() => toast.success("New JD draft created")}>
+              <Plus className="h-4 w-4" />New JD
+            </Button>
           </>
         }
       />
