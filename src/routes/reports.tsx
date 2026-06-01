@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
+import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
@@ -26,13 +27,13 @@ function ReportsPage() {
       <PageHeader
         title="Reports"
         subtitle="Pipeline health, conversion and JD fill status."
-        actions={<Button variant="outline" className="gap-2"><Download className="h-4 w-4" />Export CSV</Button>}
+        actions={<Button variant="outline" className="gap-2" onClick={() => toast.success("Report exported as CSV")}><Download className="h-4 w-4" />Export CSV</Button>}
       />
 
       <Card className="rounded-xl border-border/60 p-6 shadow-soft">
         <div className="mb-5 flex items-center justify-between">
           <h3 className="text-base font-semibold">Candidate Pipeline Funnel</h3>
-          <Button variant="ghost" size="sm" className="gap-1.5"><Download className="h-3.5 w-3.5" />CSV</Button>
+          <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => toast.success("Funnel exported")}><Download className="h-3.5 w-3.5" />CSV</Button>
         </div>
         <div className="space-y-2">
           {pipeline.map((p, i) => {
@@ -62,7 +63,7 @@ function ReportsPage() {
       <Card className="mt-6 overflow-hidden rounded-xl border-border/60 shadow-soft">
         <div className="flex items-center justify-between border-b border-border/60 p-5">
           <h3 className="text-base font-semibold">JD Fill Status</h3>
-          <Button variant="ghost" size="sm" className="gap-1.5"><Download className="h-3.5 w-3.5" />CSV</Button>
+          <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => toast.success("JD fill status exported")}><Download className="h-3.5 w-3.5" />CSV</Button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

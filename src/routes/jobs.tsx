@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus, Search, ArrowUpDown } from "lucide-react";
+import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/ui/card";
@@ -28,7 +29,7 @@ function Jobs() {
       <PageHeader
         title="Job Descriptions"
         subtitle="Create, review and track every JD in one place."
-        actions={<Button className="gap-2"><Plus className="h-4 w-4" />Create JD</Button>}
+        actions={<Button className="gap-2" onClick={() => toast.success("New JD created")}><Plus className="h-4 w-4" />Create JD</Button>}
       />
       <Card className="rounded-xl border-border/60 p-4 shadow-soft">
         <div className="flex flex-wrap items-center gap-2">
@@ -81,8 +82,8 @@ function Jobs() {
         <div className="flex items-center justify-between border-t border-border/60 px-4 py-3 text-xs text-muted-foreground">
           <span>Showing 1–{jobDescriptions.length} of 48</span>
           <div className="flex gap-1">
-            <Button variant="outline" size="sm">Prev</Button>
-            <Button variant="outline" size="sm">Next</Button>
+            <Button variant="outline" size="sm" onClick={() => toast.info("Previous page")}>Prev</Button>
+            <Button variant="outline" size="sm" onClick={() => toast.info("Next page")}>Next</Button>
           </div>
         </div>
       </Card>
